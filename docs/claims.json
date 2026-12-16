@@ -46,6 +46,24 @@
     },
     {
       "id": "SI-03",
+      "status": "L",
+      "title": "Exact Simultaneous Bounds for Causal Sign Rounding on Every Finite Integer Grid",
+      "post": "posts/03-finite-grid-rounding.html",
+      "statement_file": "lean/ShannonInvestigations/Statements/GridRoundingStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/GridRounding.lean",
+      "theorems": [
+        "ShannonInvestigations.GridRounding.grid_linear_optimal_verified",
+        "ShannonInvestigations.GridRounding.grid_region_verified"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "summary": "Pure-Z characterization on every scaled finite grid 1 <= m < N: single integer linear comparison 2(N-p)z + (Phi(r)-p)(u-x) <= 0 attains the exact optimum (r, floor((p+Phi(r))/2)), with causal braking and even-h parity escape elimination."
+    },
+    {
+      "id": "SI-04",
       "status": "O",
       "title": "Exact Walsh-Krawtchouk Core & Degree-2 Hypercontractivity for Discrete Subsequence Counts",
       "post": null,
@@ -54,17 +72,6 @@
       "theorems": [],
       "axioms": [],
       "summary": "Planned Lean 4 formalization of signed Walsh expansions, Krawtchouk recurrences, and hypercontractive moment bounds."
-    },
-    {
-      "id": "SI-04",
-      "status": "O",
-      "title": "Finite-Alphabet Guard-Cut Subadditivity & Rank-Coincidence Moments on High-Deletion Channels",
-      "post": null,
-      "statement_file": null,
-      "proof_file": null,
-      "theorems": [],
-      "axioms": [],
-      "summary": "Planned Lean 4 formalization of boundary guard-cut entropy inequalities and exact same-rank coincidence moments mu_k."
     }
   ]
 }

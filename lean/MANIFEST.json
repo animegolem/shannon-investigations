@@ -12,6 +12,8 @@
     "ShannonInvestigations.SigmaDeltaSharp",
     "ShannonInvestigations.Statements.SigmaDeltaParametricStatement",
     "ShannonInvestigations.SigmaDeltaParametric",
+    "ShannonInvestigations.Statements.GridRoundingStatement",
+    "ShannonInvestigations.GridRounding",
     "ShannonInvestigations"
   ],
   "verified_claims": [
@@ -70,6 +72,22 @@
       "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaParametricStatement.lean",
       "proof_file": "lean/ShannonInvestigations/SigmaDeltaParametric.lean",
       "summary": "At b = 1, a bounded input |f_k| <= 1 drives |z_k| -> infinity."
+    },
+    {
+      "id": "SI-03a",
+      "statement": "ShannonInvestigations.GridRounding.GridLinearOptimalProp",
+      "theorem": "ShannonInvestigations.GridRounding.grid_linear_optimal_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/GridRoundingStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/GridRounding.lean",
+      "summary": "For every scaled finite grid 1 <= m < N, the single integer linear comparison 2(N-p)z + (Phi(r)-p)(u-x) <= 0 yields a causal policy attaining (r, floor((p+Phi(r))/2))."
+    },
+    {
+      "id": "SI-03b",
+      "statement": "ShannonInvestigations.GridRounding.GridRegionProp",
+      "theorem": "ShannonInvestigations.GridRounding.grid_region_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/GridRoundingStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/GridRounding.lean",
+      "summary": "Exact simultaneous feasible region for every scaled finite grid 1 <= m < N, including causal braking and even-h parity escape elimination."
     }
   ]
 }

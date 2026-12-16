@@ -21,6 +21,8 @@ Every published theorem in this repository carries an explicit status tag and mu
 | `SI-02b` | `[L]` | `SigmaDeltaParametricSharpProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | Universal bounded witness attaining `|u_8| = 2` and `z_{7 + ceil(2/(1-b))} = -B(b)` for every `0 < b < 1`. |
 | `SI-02c` | `[L]` | `SigmaDeltaPhaseJumpProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | Exact phase jump at `b = 0`: zero input has exact `max |z_k| = 1` (period 4), while `B(b) > 3` for all `0 < b < 1`. |
 | `SI-02d` | `[L]` | `SigmaDeltaUnitUnboundedProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | Breakdown at `b = 1`: bounded inputs `|f_k| <= 1` drive `|z_k| -> infinity`. |
+| `SI-03a` | `[L]` | `GridLinearOptimalProp` (`Statements/GridRoundingStatement.lean`) | `GridRounding.lean` | Pure-`ℤ` single integer comparison `2(N-p)z + (Phi(r)-p)(u-x) <= 0` attains `(r, floor((p+Phi(r))/2))` on every finite grid `1 <= m < N`. |
+| `SI-03b` | `[L]` | `GridRegionProp` (`Statements/GridRoundingStatement.lean`) | `GridRounding.lean` | Exact simultaneous feasible region for every scaled finite grid `1 <= m < N`, including causal braking and even-`h` parity elimination. |
 
 ## Reproducing All Checks
 

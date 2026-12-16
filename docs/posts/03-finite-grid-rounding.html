@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>03. Exact Finite-Grid Causal Sign Rounding in Pure ℤ — shannon-investigations</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    nav {
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    pre {
+      background: #17212b;
+      color: #f0f4f8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code { font-family: var(--mono); font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">← shannon-investigations</a></nav>
+    <span class="badge">[L] Lean-Verified · SI-03</span>
+    <h1>Exact Simultaneous Bounds for Causal Sign Rounding on Every Finite Integer Grid</h1>
+    <p class="lede">
+      When the input stream is restricted to the finite rational grid {j / N : |j| ≤ m}
+      (1 ≤ m &lt; N), scaling all states and actions by N turns causal second-order binary
+      quantization into an exact pure-integer game over ℤ. We formalize the complete
+      characterization — including the optimal single-comparison integer linear rule and the
+      subtle even-h parity step — in Lean 4.34.1 using pure integer arithmetic.
+    </p>
+
+    <h2>1. The Scaled Integer Game &amp; Exact Optimum</h2>
+    <div class="box">
+      For integers <code>1 ≤ m &lt; N</code>, set
+      <br /><br />
+      <code>h = N − m</code>, <code>p = ⌊h / 2⌋ + 1</code>, <code>q = h − p</code>,
+      <code>r = 2N − p</code>, <code>Φ_h(v) = ∑_{j ≥ 0} max(v − jh, 0)</code>.
+      <br /><br />
+      A deterministic causal policy with outputs <code>w_k ∈ {−N, +N}</code> guarantees
+      <code>|u_n| ≤ A</code> and <code>|z_n| ≤ B</code> for all grid inputs
+      <code>x_k ∈ [−m, m]</code> <strong>if and only if</strong>
+      <br /><br />
+      <code>A ≥ r</code> &nbsp;and&nbsp; <code>B ≥ ⌊(p + Φ_h(r)) / 2⌋</code>.
+    </div>
+
+    <h2>2. Single Integer Linear Comparison</h2>
+    <p>
+      Clearing denominators in the optimal slope <code>c = (Φ_h(r) − p) / (2(N − p))</code>
+      yields a pure integer decision rule requiring zero floating-point arithmetic:
+    </p>
+    <div class="box">
+      Output <code>+N</code> iff <code>2(N − p)·z + (Φ_h(r) − p)·(u − x) ≤ 0</code>,
+      else <code>−N</code>.
+    </div>
+    <p>
+      In the interior <code>|u − x| ≤ N − p</code>, discrete integer convexity of <code>Φ_h</code>
+      bounds <code>2(z + Φ_h(N + v)) ≤ p + Φ_h(r)</code>, which by integrality immediately
+      floors to <code>B = ⌊(p + Φ_h(r)) / 2⌋</code>. In both exterior regimes,
+      <code>Φ_h(r) &gt; r</code> forces strict sign selection.
+    </p>
+
+    <h2>3. Causal Braking &amp; the Even-h Parity Corner</h2>
+    <p>
+      Necessity combines causal braking (continuing at constant <code>∓m</code>), even-length
+      prefix preparation forcing <code>u ≡ p (mod 2N)</code>, and alternating extreme inputs
+      <code>−m, +m</code> that increase <code>z</code> by <code>p − q ≥ 1</code> every two steps.
+      When <code>h = 2s</code> is even (<code>q = s − 1</code>, <code>p = s + 1</code>) and
+      <code>2B_0 = q + Φ_h(r)</code>, an escape via <code>−r</code> would require first reaching
+      the corner state <code>(p, B_0)</code>, which is eliminated in two steps by feeding
+      <code>(−m + 1, m − 1)</code>.
+    </p>
+
+    <h2>4. Machine-Checked Verification</h2>
+    <pre>Statement: lean/ShannonInvestigations/Statements/GridRoundingStatement.lean
+Proof:     lean/ShannonInvestigations/GridRounding.lean
+Command:   python3 -E -S -B scripts/verify_lean.py
+Result:    0 errors, 0 warnings (-DwarningAsError=true), 0 sorry, pure ℤ arithmetic</pre>
+  </main>
+</body>
+</html>
