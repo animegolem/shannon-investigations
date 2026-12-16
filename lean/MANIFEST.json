@@ -16,6 +16,8 @@
     "ShannonInvestigations.GridRounding",
     "ShannonInvestigations.Statements.AlphabetRoundingStatement",
     "ShannonInvestigations.AlphabetRounding",
+    "ShannonInvestigations.Statements.AlternatingDeletionStatement",
+    "ShannonInvestigations.AlternatingDeletion",
     "ShannonInvestigations"
   ],
   "verified_claims": [
@@ -106,6 +108,38 @@
       "statement_file": "lean/ShannonInvestigations/Statements/AlphabetRoundingStatement.lean",
       "proof_file": "lean/ShannonInvestigations/AlphabetRounding.lean",
       "summary": "Complete simultaneous feasible region for every finite-order alphabet K containing {h, T-h} and generating Z/TZ, via odd-T parity flip and even-T initial-increment swap."
+    },
+    {
+      "id": "SI-05a",
+      "statement": "ShannonInvestigations.AlternatingDeletion.MaskStripIdentityProp",
+      "theorem": "ShannonInvestigations.AlternatingDeletion.mask_strip_identity_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlternatingDeletionStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlternatingDeletion.lean",
+      "summary": "Exact equality between the direct sum over all 2^n deletion masks and the m x m strip transfer-matrix total 1^T K_w 1 for every m >= 1 and real weights a, c."
+    },
+    {
+      "id": "SI-05b",
+      "statement": "ShannonInvestigations.AlternatingDeletion.StrictFoldGainProp",
+      "theorem": "ShannonInvestigations.AlternatingDeletion.strict_fold_gain_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlternatingDeletionStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlternatingDeletion.lean",
+      "summary": "For every strip width m >= 2 and positive weights a, c > 0, folding a sign walk at any strict interior integer level b strictly increases L_m(w) = E[(m - D_w)_+]."
+    },
+    {
+      "id": "SI-05c",
+      "statement": "ShannonInvestigations.AlternatingDeletion.AlternatingUniqueMaxProp",
+      "theorem": "ShannonInvestigations.AlternatingDeletion.alternating_unique_max_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlternatingDeletionStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlternatingDeletion.lean",
+      "summary": "For every strip width m >= 2, positive weights a, c > 0, and length n >= 1, the alternating sign strings are the unique maximizers of expectedClippedRange."
+    },
+    {
+      "id": "SI-05d",
+      "statement": "ShannonInvestigations.AlternatingDeletion.ExpectedRangeUniqueMinProp",
+      "theorem": "ShannonInvestigations.AlternatingDeletion.expected_range_unique_min_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlternatingDeletionStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlternatingDeletion.lean",
+      "summary": "For every independent retention probability 0 < r < 1 and length n >= 1, alternating sign strings are the unique minimizers of the expected retained range E[D_w]."
     }
   ]
 }

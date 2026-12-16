@@ -6,3 +6,5 @@ import ShannonInvestigations.Statements.GridRoundingStatement
 import ShannonInvestigations.GridRounding
 import ShannonInvestigations.Statements.AlphabetRoundingStatement
 import ShannonInvestigations.AlphabetRounding
+import ShannonInvestigations.Statements.AlternatingDeletionStatement
+import ShannonInvestigations.AlternatingDeletion

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>05. Alternating Signs Uniquely Maximize Clipped Range After Independent Deletions — shannon-investigations</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    nav {
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    pre {
+      background: #17212b;
+      color: #f0f4f8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code { font-family: var(--mono); font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">← shannon-investigations</a></nav>
+    <span class="badge">[L] Lean 4.34.1 Verified · SI-05</span>
+    <h1>05. Alternating Signs Uniquely Maximize Clipped Range After Independent Deletions</h1>
+    <p class="lede">
+      Given a deterministic sign word w ∈ {+1, −1}<sup>n</sup> passed through an independent
+      deletion channel with retention probability r ∈ (0, 1), let D<sub>w</sub> be the range of the
+      surviving walk. For every strip width m ≥ 2 and every length n ≥ 1, alternating words
+      uniquely maximize L<sub>m</sub>(w) = E[(m − D<sub>w</sub>)<sub>+</sub>] and uniquely minimize
+      the expected retained range E[D<sub>w</sub>].
+    </p>
+
+    <h2>Public Specification (Pure Sum Over Deletion Masks)</h2>
+    <div class="box">
+      <p>
+        In <code>lean/ShannonInvestigations/Statements/AlternatingDeletionStatement.lean</code>,
+        the public claims are stated directly as finite sums over all <code>2^n</code> retention masks
+        <code>mask : Fin w.length → Bool</code> with weight <code>∏ i, if mask i then c else a</code>,
+        keeping the <code>m × m</code> transfer-matrix bridge as a separate verified theorem:
+      </p>
+      <ul>
+        <li><strong>SI-05a (<code>MaskStripIdentityProp</code>):</strong> For all <code>m ≥ 1</code>, <code>a, c : ℝ</code>, and <code>w : List Bool</code>, <code>expectedClippedRange m a c w = stripSum m a c w</code>.</li>
+        <li><strong>SI-05b (<code>StrictFoldGainProp</code>):</strong> For all <code>m ≥ 2</code>, <code>a &gt; 0</code>, <code>c &gt; 0</code>, and any strict interior integer level <code>b</code> between <code>min P</code> and <code>max P</code>, folding <code>w</code> at <code>b</code> strictly increases <code>expectedClippedRange m a c</code>.</li>
+        <li><strong>SI-05c (<code>AlternatingUniqueMaxProp</code>):</strong> For all <code>m ≥ 2</code>, <code>a &gt; 0</code>, <code>c &gt; 0</code>, and <code>n ≥ 1</code>, alternating words are the unique maximizers of <code>expectedClippedRange m a c</code>.</li>
+        <li><strong>SI-05d (<code>ExpectedRangeUniqueMinProp</code>):</strong> Setting <code>m = n + 1</code> and <code>(a, c) = (1 − r, r)</code> shows alternating words uniquely minimize <code>expectedRange r w = E[D_w]</code> for every <code>0 &lt; r &lt; 1</code>.</li>
+      </ul>
+    </div>
+
+    <h2>Proof Architecture (Zero <code>√2</code>, Zero Hyperbolic Functions)</h2>
+    <p>
+      The formal proof in <code>lean/ShannonInvestigations/AlternatingDeletion.lean</code> combines
+      four clean algebraic ingredients:
+    </p>
+    <ol>
+      <li><strong>TP<sub>2</sub> &amp; division-free swap monotonicity:</strong> Every strip product <code>K_w</code> has nonnegative ordered <code>2 × 2</code> minors and strictly positive principal <code>2 × 2</code> minors by doubled <code>2 × 2</code> Cauchy–Binet. The commutator <code>AB − BA = c²(e₀ e₀ᵀ − e_{m-1} e_{m-1}ᵀ)</code> yields division-free cross-product inequalities across every swap in a constructive height-dominance chain <code>-w → w</code>.</li>
+      <li><strong>Band-support paths:</strong> Exact band support <code>K_w(i, j) &gt; 0 ↔ -q ≤ j - i ≤ p</code> gives a coordinate-increasing path inside the band for every nonempty return, establishing <code>K_w(rev i, rev j) ≤ K_w(i, j)</code> and strict endpoint dominance <code>K_w(0, 0) &gt; K_w(m-1, m-1)</code>.</li>
+      <li><strong>Unnormalized E/O basis &amp; elementary factorization:</strong> Using <code>E_i = e_i + e_{m-1-i}</code>, <code>O_i = e_i − e_{m-1-i}</code> (plus <code>e_c</code> for odd <code>m</code>) avoids <code>√2</code> entirely. Following Astra's algebraic suggestion, the return-matrix positivity inequalities follow without <code>sinh</code>/<code>cosh</code> from three exact polynomial factorizations:
+        <pre>x(x + t - y - z) = (x - y)(x - z) + (x*t - y*z)
+y(x - t - y + z) = (x - y)(y - z) + (x*z - t*y)
+z(x - t - z + y) = (x - z)(z - y) + (x*y - t*z)</pre>
+      </li>
+      <li><strong>Level-<code>b</code> decomposition &amp; strict witness propagation:</strong> Splitting <code>w</code> at visits to <code>b</code> produces an initial transposed meander, signed returns, and a terminal meander. Opposite-sign consecutive pieces flip the sign of the strictly positive <code>(E₁, O₁)</code> / <code>(O₁, E₁)</code> witness while every <code>(E₁, E₁)</code> factor stays strictly positive.</li>
+    </ol>
+
+    <h2>Verification</h2>
+    <pre>python3 -E -S -B scripts/verify_lean.py</pre>
+    <p>
+      Compiled under Lean 4.34.1 with <code>-DwarningAsError=true</code>, zero <code>sorry</code>,
+      kernel statement-match verified on all four public claims, and axioms restricted to
+      <code>{propext, Classical.choice, Quot.sound}</code>.
+    </p>
+  </main>
+</body>
+</html>

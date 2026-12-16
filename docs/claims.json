@@ -82,6 +82,26 @@
     },
     {
       "id": "SI-05",
+      "status": "L",
+      "title": "Alternating Signs Uniquely Maximize Clipped Range After Independent Deletions",
+      "post": "posts/05-alternating-deletions.html",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlternatingDeletionStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlternatingDeletion.lean",
+      "theorems": [
+        "ShannonInvestigations.AlternatingDeletion.mask_strip_identity_verified",
+        "ShannonInvestigations.AlternatingDeletion.strict_fold_gain_verified",
+        "ShannonInvestigations.AlternatingDeletion.alternating_unique_max_verified",
+        "ShannonInvestigations.AlternatingDeletion.expected_range_unique_min_verified"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "summary": "Proves directly in sums over all 2^n deletion masks that for every strip width m >= 2 and positive weights a, c > 0, folding at any strict interior integer level strictly increases L_m(w) = E[(m - D_w)_+], alternating words are the unique maximizers of L_m, and alternating words uniquely minimize the expected retained range E[D_w] for every 0 < r < 1."
+    },
+    {
+      "id": "SI-06",
       "status": "O",
       "title": "Exact Walsh-Krawtchouk Core & Degree-2 Hypercontractivity for Discrete Subsequence Counts",
       "post": null,

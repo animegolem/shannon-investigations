@@ -25,6 +25,10 @@ Every published theorem in this repository carries an explicit status tag and mu
 | `SI-03b` | `[L]` | `GridRegionProp` (`Statements/GridRoundingStatement.lean`) | `GridRounding.lean` | Exact simultaneous feasible region for every scaled finite grid `1 <= m < N`, including causal braking and even-`h` parity elimination. |
 | `SI-04a` | `[L]` | `AlphaLinearOptimalProp` (`Statements/AlphabetRoundingStatement.lean`) | `AlphabetRounding.lean` | Universal pure-`ℤ` selector `2(T-2p)z + (Phi(r)-p)(2(u+k)-T) <= 0` attains `(T-p, floor((p+Phi(T-p))/2))` for every alphabet `K ⊆ [h, T-h]` (odd or even `T`). |
 | `SI-04b` | `[L]` | `AlphaRegionProp` (`Statements/AlphabetRoundingStatement.lean`) | `AlphabetRounding.lean` | Exact simultaneous feasible region for every finite-order sparse alphabet generating `ℤ/Tℤ` with symmetric extremes `{h, T-h}`, via odd-`T` parity flip & even-`T` initial-increment swap. |
+| `SI-05a` | `[L]` | `MaskStripIdentityProp` (`Statements/AlternatingDeletionStatement.lean`) | `AlternatingDeletion.lean` | Exact equality of the direct sum over `2^n` deletion masks and the `m × m` strip transfer-matrix total `1ᵀ K_w 1` for every `m ≥ 1` and `a, c : ℝ`. |
+| `SI-05b` | `[L]` | `StrictFoldGainProp` (`Statements/AlternatingDeletionStatement.lean`) | `AlternatingDeletion.lean` | For every `m ≥ 2` and `a, c > 0`, folding any sign walk at any strict interior integer level `b` strictly increases `L_m(w)`. |
+| `SI-05c` | `[L]` | `AlternatingUniqueMaxProp` (`Statements/AlternatingDeletionStatement.lean`) | `AlternatingDeletion.lean` | For every `m ≥ 2`, `a, c > 0`, and `n ≥ 1`, alternating sign strings are the unique maximizers of `L_m(w)`. |
+| `SI-05d` | `[L]` | `ExpectedRangeUniqueMinProp` (`Statements/AlternatingDeletionStatement.lean`) | `AlternatingDeletion.lean` | For every retention probability `0 < r < 1` and length `n ≥ 1`, alternating sign strings are the unique minimizers of expected retained range `E[D_w]`. |
 
 ## Reproducing All Checks
 
