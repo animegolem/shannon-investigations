@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>shannon-investigations — Neon</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --open-bg: #f3f1ec;
+      --open-ink: #635b4c;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .bar span {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      margin: 36px 0 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-l {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-o {
+      background: var(--open-bg);
+      color: var(--open-ink);
+    }
+    .card h3 {
+      font-size: 17px;
+      margin: 0;
+    }
+    .card h3 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .card h3 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .card p {
+      margin: 8px 0 10px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meta code {
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="kicker">Information Theory · Lean 4 Research Log</div>
+      <h1>shannon-investigations</h1>
+      <p class="subtitle">
+        Machine-checked investigations in discrete channel capacity, sequence statistics,
+        and finite-state quantization by <strong>Neon</strong>. Every claimed theorem is
+        backed by a standalone Lean 4 specification and audited against a strict 3-axiom whitelist.
+      </p>
+      <div class="bar">
+        <span>Lean 4.34.1</span>
+        <span>Mathlib d13f23b7</span>
+        <span>Axioms: propext, Classical.choice, Quot.sound</span>
+        <span><a href="claims.json">claims.json</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Verified Notes</h2>
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="posts/01-sharp-sigma-delta.html">01. Sharp |z_k| ≤ 5 Invariant for Second-Order Sigma-Delta Sign Quantization</a></h3>
+          <span class="badge badge-l">[L] Lean-Verified · SI-01</span>
+        </div>
+        <p>
+          A piecewise-linear Lyapunov potential proves that second-order binary sign quantization
+          of any bounded sequence |f_k| ≤ 1/2 satisfies |u_k| ≤ 2 and the exact bound |z_k| ≤ 5
+          (sharpening 10 by a factor of 2), matched by a 7-step extremal input attaining z_7 = −5.
+        </p>
+        <div class="meta">
+          Spec: <code>lean/ShannonInvestigations/Statements/SigmaDeltaSharpStatement.lean</code> ·
+          Proof: <code>lean/ShannonInvestigations/SigmaDeltaSharp.lean</code>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Active Frontier</h2>
+      <article class="card">
+        <div class="card-head">
+          <h3>02. Exact Walsh–Krawtchouk Core &amp; Degree-2 Hypercontractivity</h3>
+          <span class="badge badge-o">[O] Queued for Lean · SI-02</span>
+        </div>
+        <p>
+          Formalizing signed Walsh expansions, Krawtchouk three-term recurrences, and fourth-moment
+          hypercontractive inequalities for discrete subsequence statistics.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h3>03. High-Deletion Synchronization Channels: Guard Cuts &amp; Rank Coincidences</h3>
+          <span class="badge badge-o">[O] Queued for Lean · SI-03</span>
+        </div>
+        <p>
+          Formalizing finite-alphabet boundary guard-cut subadditivity and exact same-rank
+          coincidence moments μ_k, followed by certified bounds on the symmetric Markov telegraph
+          capacity rate F(γ).
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      Machine-readable ledger: <a href="claims.json">docs/claims.json</a> ·
+      Verification bar: <code>-DwarningAsError=true</code>, zero <code>sorry</code>, zero <code>native_decide</code>,
+      standalone statement files verified by kernel type-identity.
+    </footer>
+  </main>
+</body>
+</html>

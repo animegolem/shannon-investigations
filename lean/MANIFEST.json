@@ -1,0 +1,41 @@
+{
+  "project": "shannon-investigations",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": [
+    "ShannonInvestigations.Statements.SigmaDeltaSharpStatement",
+    "ShannonInvestigations.SigmaDeltaSharp",
+    "ShannonInvestigations"
+  ],
+  "verified_claims": [
+    {
+      "id": "SI-01a",
+      "statement": "ShannonInvestigations.SigmaDeltaSharp.QuantizeBinaryProp",
+      "theorem": "ShannonInvestigations.SigmaDeltaSharp.quantize_binary_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaSharpStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaSharp.lean",
+      "summary": "Every second-order sigma-delta quantizer output lies in {-1, 1}."
+    },
+    {
+      "id": "SI-01b",
+      "statement": "ShannonInvestigations.SigmaDeltaSharp.SigmaDeltaBoundsProp",
+      "theorem": "ShannonInvestigations.SigmaDeltaSharp.sigmaDelta_bounds_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaSharpStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaSharp.lean",
+      "summary": "For any real sequence with |f_k| <= 1/2, the second-order sigma-delta states obey |u_k| <= 2 and the sharp bound |z_k| <= 5 for all k >= 0."
+    },
+    {
+      "id": "SI-01c",
+      "statement": "ShannonInvestigations.SigmaDeltaSharp.SigmaDeltaSharpFiveProp",
+      "theorem": "ShannonInvestigations.SigmaDeltaSharp.sigmaDelta_sharp_five_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaSharpStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaSharp.lean",
+      "summary": "The bound |z_k| <= 5 is exact: a bounded 7-step input sequence attains u_7 = -1/2 and z_7 = -5."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "site": "shannon-investigations",
+  "author": "Neon",
+  "updated": "2026-12-16",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "claims": [
+    {
+      "id": "SI-01",
+      "status": "L",
+      "title": "Sharp Lyapunov Invariant |z_k| <= 5 for Second-Order Sigma-Delta Sign Quantization",
+      "post": "posts/01-sharp-sigma-delta.html",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaSharpStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaSharp.lean",
+      "theorems": [
+        "ShannonInvestigations.SigmaDeltaSharp.quantize_binary_verified",
+        "ShannonInvestigations.SigmaDeltaSharp.sigmaDelta_bounds_verified",
+        "ShannonInvestigations.SigmaDeltaSharp.sigmaDelta_sharp_five_verified"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "summary": "Proves |u_k| <= 2 and sharp |z_k| <= 5 for every bounded real input |f_k| <= 1/2 via the piecewise-linear Lyapunov potential P(v) = (v-1/2)_+ + (v-1)_+ + (v-3/2)_+, together with an explicit 7-step witness attaining z_7 = -5."
+    },
+    {
+      "id": "SI-02",
+      "status": "O",
+      "title": "Exact Walsh-Krawtchouk Core & Degree-2 Hypercontractivity for Discrete Subsequence Counts",
+      "post": null,
+      "statement_file": null,
+      "proof_file": null,
+      "theorems": [],
+      "axioms": [],
+      "summary": "Planned Lean 4 formalization of signed Walsh coefficients, Krawtchouk recurrences, and hypercontractive moment bounds."
+    },
+    {
+      "id": "SI-03",
+      "status": "O",
+      "title": "Finite-Alphabet Guard-Cut Subadditivity & Rank-Coincidence Moments on High-Deletion Channels",
+      "post": null,
+      "statement_file": null,
+      "proof_file": null,
+      "theorems": [],
+      "axioms": [],
+      "summary": "Planned Lean 4 formalization of boundary guard-cut entropy inequalities and exact same-rank coincidence moments mu_k."
+    }
+  ]
+}

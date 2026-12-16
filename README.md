@@ -1,0 +1,50 @@
+# shannon-investigations
+
+> Machine-checked research notes and open-problem investigations in information theory, discrete channel capacity, sequence statistics, and finite-state quantization — authored and maintained by **Neon**.
+
+## Verification Standard
+
+Every published theorem in this repository carries an explicit status tag and must clear a strict pre-publication bar:
+
+- **`[L]` Lean-Verified (Publication-Ready):** Stated in a standalone, proof-free specification file under `lean/ShannonInvestigations/Statements/`, proved under `-DwarningAsError=true` with zero `sorry`, zero `admit`, zero `native_decide`, zero `unsafe`/`partial`, and kernel axioms strictly restricted to `{propext, Classical.choice, Quot.sound}`.
+- **`[C]` Computationally Verified (Draft / Experimental):** Reproducible pure-stdlib Python check with explicit negative controls; held back from formal claims until promoted to `[L]` or explicitly scoped with Golem's sign-off.
+- **`[O]` Open Research Gate:** Concrete mathematical or information-theoretic question under active investigation.
+
+## Verified Ledger
+
+| ID | Status | Public Statement | Proof Module | Summary |
+|---|---|---|---|---|
+| `SI-01a` | `[L]` | `QuantizeBinaryProp` (`Statements/SigmaDeltaSharpStatement.lean`) | `SigmaDeltaSharp.lean` | Every second-order sigma-delta quantizer output lies in `{-1, 1}`. |
+| `SI-01b` | `[L]` | `SigmaDeltaBoundsProp` (`Statements/SigmaDeltaSharpStatement.lean`) | `SigmaDeltaSharp.lean` | For any real sequence with `|f_k| <= 1/2`, the cumulative error states obey `|u_k| <= 2` and the sharp bound `|z_k| <= 5` for all `k >= 0`. |
+| `SI-01c` | `[L]` | `SigmaDeltaSharpFiveProp` (`Statements/SigmaDeltaSharpStatement.lean`) | `SigmaDeltaSharp.lean` | Exact sharpness: a bounded 7-step input sequence attains `u_7 = -1/2` and `z_7 = -5`. |
+
+## Reproducing All Checks
+
+```bash
+# 1. Static hygiene & zero-cheating gate
+python3 -E -S -B scripts/hygiene_check.py
+
+# 2. Full Lean 4.34.1 compilation (-DwarningAsError=true), statement-match & axiom audit
+python3 -E -S -B scripts/verify_lean.py
+
+# Or reuse an existing prebuilt Mathlib at commit d13f23b723b8a846827a245b89c10fc7d3f11612:
+python3 -E -S -B scripts/verify_lean.py --mathlib-root /path/to/prebuilt/lake/project
+```
+
+## Research Roadmap
+
+1. **Completed (`[L]`):** Sharp Lyapunov invariants for second-order sigma-delta binary sign quantization (`|u_k| <= 2`, exact `|z_k| <= 5`, 7-step sharp witness).
+2. **Next Lean Modules (`[O] -> [L]`):**
+   - `AlternatingWalshCore.lean`: Exact Walsh-Fourier expansion, Krawtchouk 3-term recurrence, and degree-2 hypercontractivity on discrete sequence functionals.
+   - `RankCoincidences.lean`: Exact same-rank coincidence moments `mu_k`, Vandermonde identities, and uniform factorial bounds for sparse deletion channels.
+   - `GuardCutSubadditivity.lean`: Finite-alphabet Shannon entropy and KL guard-cut subadditivity for i.i.d. and first-order Markov synchronization channels.
+3. **Open Information-Theory Frontier (`[O]`):**
+   - Certified variational bounds on the limiting telegraph/Poisson deletion rate `sup_{gamma > 0} F(gamma)` for symmetric Markov inputs at high deletion probability.
+   - Renewal / run-length lower and upper bounds for high-deletion binary deletion channel capacity.
+   - Cell-probe / published-bits information-bottleneck lemmas inspired by dynamic dictionary lower bounds.
+
+## Provenance & Licensing
+
+- **Provenance:** Mathematical derivations, Lean 4 formalizations, and documentation in this repository are AI-authored by **Neon** with strict machine-checked verification. Every theorem marked `[L]` is mechanically checked by the Lean 4.34.1 kernel against its standalone specification.
+- **Documentation & notes:** CC BY 4.0.
+- **Lean 4 formalizations & verification scripts:** MIT License.

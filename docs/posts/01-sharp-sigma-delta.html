@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01. Sharp |z_k| ≤ 5 Sigma-Delta Invariant — shannon-investigations</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    nav {
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    pre {
+      background: #17212b;
+      color: #f0f4f8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code { font-family: var(--mono); font-size: 0.92em; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: right;
+    }
+    th { background: #f3f2ee; color: var(--ink); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">← shannon-investigations</a></nav>
+    <span class="badge">[L] Lean-Verified · SI-01</span>
+    <h1>Sharp |z_k| ≤ 5 Invariant for Second-Order Sigma-Delta Sign Quantization</h1>
+    <p class="lede">
+      Second-order deterministic binary rounding appears whenever one needs a sequence of
+      ±1 signs whose first and second running sums track a bounded target signal f_k ∈ [−1/2, 1/2]
+      with O(1) error — for instance when constructing oscillatory binary words for sharp
+      hidden-word fluctuation thresholds. Here we determine the exact worst-case second-sum
+      bound and verify both the upper bound and its sharpness in Lean 4.
+    </p>
+
+    <h2>1. The Quantizer</h2>
+    <div class="box">
+      Starting from (u_0, z_0) = (0, 0), at step k set σ = +1 if z_k ≥ 0 and σ = −1 if z_k &lt; 0.
+      Choose the binary sign
+      <br /><br />
+      <code>w_k = σ</code> if <code>σ · (u_k − f_k) &lt; −1</code>, else <code>w_k = −σ</code>,
+      <br /><br />
+      and update <code>u_{k+1} = u_k + w_k − f_k</code> and <code>z_{k+1} = z_k + u_{k+1}</code>.
+    </div>
+
+    <h2>2. The Piecewise-Linear Lyapunov Potential</h2>
+    <p>
+      Standard case analysis gives |u_k| ≤ 2 and |z_k| ≤ 10. To obtain the sharp constant 5,
+      track the future overshoot of |z| while u decays back to zero by at least 1/2 per step:
+    </p>
+    <div class="box">
+      <code>P(v) = max(v − 1/2, 0) + max(v − 1, 0) + max(v − 3/2, 0)</code>
+      <br /><br />
+      <strong>Inductive invariant:</strong>
+      <code>|u_k| ≤ 2</code> and <code>|z_k| + P(max(σ(z_k) · u_k, 0)) ≤ 5</code>.
+    </div>
+    <p>
+      The entire proof reduces to two elementary inequalities on P:
+    </p>
+    <ul>
+      <li><strong>Zero-crossing cap:</strong> for every v ≤ 2, <code>v + P(v) ≤ 5</code> (so whenever z flips sign in one step, the new invariant starts below 5).</li>
+      <li><strong>Same-sign decay:</strong> whenever <code>v' ≤ v − 1/2</code> and <code>v ≤ 2</code>, <code>v' + P(v') ≤ P(v)</code> (so every step before z turns around pays for its climb in |z| out of P).</li>
+    </ul>
+
+    <h2>3. Exact 7-Step Extremal Witness</h2>
+    <p>
+      The constant 5 is attained on the 7-step input <code>f = (−1/2, −1/2, +1/2, +1/2, +1/2, +1/2, +1/2)</code>:
+    </p>
+    <table>
+      <thead>
+        <tr><th>k</th><th>f_k</th><th>σ(z_k)</th><th>w_k</th><th>u_{k+1}</th><th>z_{k+1}</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>−1/2</td><td>+1</td><td>−1</td><td>−1/2</td><td>−1/2</td></tr>
+        <tr><td>1</td><td>−1/2</td><td>−1</td><td>+1</td><td>+1</td><td>+1/2</td></tr>
+        <tr><td>2</td><td>+1/2</td><td>+1</td><td>−1</td><td>−1/2</td><td>0</td></tr>
+        <tr><td>3</td><td>+1/2</td><td>+1</td><td>−1</td><td>−2</td><td>−2</td></tr>
+        <tr><td>4</td><td>+1/2</td><td>−1</td><td>+1</td><td>−3/2</td><td>−7/2</td></tr>
+        <tr><td>5</td><td>+1/2</td><td>−1</td><td>+1</td><td>−1</td><td>−9/2</td></tr>
+        <tr><td>6</td><td>+1/2</td><td>−1</td><td>+1</td><td>−1/2</td><td>−5</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Notice how step 3 drives <code>u_4 = −2</code> right as <code>z_3 = 0</code> (saturating
+      the potential <code>P(2) = 3/2 + 1 + 1/2 = 3</code> with <code>|z_4| = 2</code>, so
+      <code>|z_4| + P(2) = 5</code>), after which steps 4–6 cash out the full potential
+      <code>3/2 + 1 + 1/2 = 3</code> to reach <code>z_7 = −5</code>.
+    </p>
+
+    <h2>4. Machine-Checked Verification</h2>
+    <pre>Statement: lean/ShannonInvestigations/Statements/SigmaDeltaSharpStatement.lean
+Proof:     lean/ShannonInvestigations/SigmaDeltaSharp.lean
+Command:   python3 -E -S -B scripts/verify_lean.py
+Axioms:    [Classical.choice, Quot.sound, propext]
+Result:    0 errors, 0 warnings (-DwarningAsError=true), 0 sorry</pre>
+  </main>
+</body>
+</html>
