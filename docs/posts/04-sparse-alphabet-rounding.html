@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>04. Exact Sparse-Alphabet Causal Sign Rounding (Odd &amp; Even Group Order) — shannon-investigations</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    nav {
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    pre {
+      background: #17212b;
+      color: #f0f4f8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code { font-family: var(--mono); font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">← shannon-investigations</a></nav>
+    <span class="badge">[L] Lean-Verified · SI-04</span>
+    <h1>Exact Simultaneous Bounds for Arbitrary Finite-Order Sparse Alphabets</h1>
+    <p class="lede">
+      In Note 03 we formalized causal second-order sign rounding on full symmetric integer grids.
+      Here we generalize the pure-ℤ Lean 4 proof to <em>any</em> finite-order alphabet —
+      arbitrarily sparse, asymmetric in the interior, and of either even or odd group order T —
+      proving that both simultaneous optima depend only on the radius h and the group order T.
+    </p>
+
+    <h2>1. Pure-ℤ Increment Formulation (Odd &amp; Even T)</h2>
+    <div class="box">
+      Let <code>0 &lt; h</code> and <code>2h &lt; T</code>, and let <code>K ⊆ [h, T − h]</code>
+      be any allowed integer increment alphabet containing both extremes <code>h</code> and
+      <code>T − h</code> and generating <code>ℤ / Tℤ</code>. At each step with input
+      <code>k ∈ K</code>, the policy adds either <code>k</code> or <code>k − T</code> to
+      <code>u</code> and updates <code>z' = z + u'</code>.
+      <br /><br />
+      Set <code>p = ⌊h / 2⌋ + 1</code>, <code>r = T − p</code>, and
+      <code>B = ⌊(p + Φ_h(r)) / 2⌋</code>. Then simultaneous bounds <code>(A, B)</code> are
+      feasible <strong>if and only if</strong> <code>A ≥ r</code> and <code>B ≥ ⌊(p + Φ_h(r)) / 2⌋</code>.
+    </div>
+
+    <h2>2. Universal Single-Comparison Integer Selector</h2>
+    <div class="box">
+      With <code>y = u + k</code>, choose increment <code>k</code> iff
+      <code>2(T − 2p)·z + (Φ_h(r) − p)·(2y − T) ≤ 0</code>, else <code>k − T</code>.
+    </div>
+    <p>
+      Clearing the factor of 2 eliminates half-integers completely when <code>T</code> is odd:
+      every state, transition, chord inequality, and exterior strictness bound lives inside ℤ.
+    </p>
+
+    <h2>3. No Interior Points Needed: Two-Case Parity Elimination</h2>
+    <p>
+      Without assuming intermediate grid points exist, the exceptional even-<code>h</code> corner
+      (<code>2B_0 = q + Φ_h(r)</code>) is eliminated purely by position parity at pair boundaries:
+    </p>
+    <ul>
+      <li><strong>Odd T:</strong> Each pair changes <code>z</code> by <code>+2</code> or
+      <code>2 − T</code> (the latter only from <code>z = B_0</code>). Since <code>2 − T</code>
+      is odd, a single escape flips parity permanently, locking <code>z</code> away from
+      <code>B_0</code> forever.</li>
+      <li><strong>Even T:</strong> Generation provides an odd increment <code>k ∈ K</code>.
+      Comparing prefixes <code>(k, h) ++ w</code> and <code>(h, k) ++ w</code> produces
+      identical velocities modulo <code>T</code> and opposite final position parities regardless
+      of policy choices, letting the adversary avoid <code>B_0 mod 2</code> from the start.</li>
+    </ul>
+
+    <h2>4. Machine-Checked Verification</h2>
+    <pre>Statement: lean/ShannonInvestigations/Statements/AlphabetRoundingStatement.lean
+Proof:     lean/ShannonInvestigations/AlphabetRounding.lean
+Command:   python3 -E -S -B scripts/verify_lean.py
+Axioms:    [Classical.choice, Quot.sound, propext]
+Result:    0 errors, 0 warnings (-DwarningAsError=true), 0 sorry</pre>
+  </main>
+</body>
+</html>

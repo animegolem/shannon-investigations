@@ -23,6 +23,8 @@ Every published theorem in this repository carries an explicit status tag and mu
 | `SI-02d` | `[L]` | `SigmaDeltaUnitUnboundedProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | Breakdown at `b = 1`: bounded inputs `|f_k| <= 1` drive `|z_k| -> infinity`. |
 | `SI-03a` | `[L]` | `GridLinearOptimalProp` (`Statements/GridRoundingStatement.lean`) | `GridRounding.lean` | Pure-`ℤ` single integer comparison `2(N-p)z + (Phi(r)-p)(u-x) <= 0` attains `(r, floor((p+Phi(r))/2))` on every finite grid `1 <= m < N`. |
 | `SI-03b` | `[L]` | `GridRegionProp` (`Statements/GridRoundingStatement.lean`) | `GridRounding.lean` | Exact simultaneous feasible region for every scaled finite grid `1 <= m < N`, including causal braking and even-`h` parity elimination. |
+| `SI-04a` | `[L]` | `AlphaLinearOptimalProp` (`Statements/AlphabetRoundingStatement.lean`) | `AlphabetRounding.lean` | Universal pure-`ℤ` selector `2(T-2p)z + (Phi(r)-p)(2(u+k)-T) <= 0` attains `(T-p, floor((p+Phi(T-p))/2))` for every alphabet `K ⊆ [h, T-h]` (odd or even `T`). |
+| `SI-04b` | `[L]` | `AlphaRegionProp` (`Statements/AlphabetRoundingStatement.lean`) | `AlphabetRounding.lean` | Exact simultaneous feasible region for every finite-order sparse alphabet generating `ℤ/Tℤ` with symmetric extremes `{h, T-h}`, via odd-`T` parity flip & even-`T` initial-increment swap. |
 
 ## Reproducing All Checks
 

@@ -4,3 +4,5 @@ import ShannonInvestigations.Statements.SigmaDeltaParametricStatement
 import ShannonInvestigations.SigmaDeltaParametric
 import ShannonInvestigations.Statements.GridRoundingStatement
 import ShannonInvestigations.GridRounding
+import ShannonInvestigations.Statements.AlphabetRoundingStatement
+import ShannonInvestigations.AlphabetRounding

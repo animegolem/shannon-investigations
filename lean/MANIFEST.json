@@ -14,6 +14,8 @@
     "ShannonInvestigations.SigmaDeltaParametric",
     "ShannonInvestigations.Statements.GridRoundingStatement",
     "ShannonInvestigations.GridRounding",
+    "ShannonInvestigations.Statements.AlphabetRoundingStatement",
+    "ShannonInvestigations.AlphabetRounding",
     "ShannonInvestigations"
   ],
   "verified_claims": [
@@ -88,6 +90,22 @@
       "statement_file": "lean/ShannonInvestigations/Statements/GridRoundingStatement.lean",
       "proof_file": "lean/ShannonInvestigations/GridRounding.lean",
       "summary": "Exact simultaneous feasible region for every scaled finite grid 1 <= m < N, including causal braking and even-h parity escape elimination."
+    },
+    {
+      "id": "SI-04a",
+      "statement": "ShannonInvestigations.AlphabetRounding.AlphaLinearOptimalProp",
+      "theorem": "ShannonInvestigations.AlphabetRounding.alpha_linear_optimal_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlphabetRoundingStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlphabetRounding.lean",
+      "summary": "Cleared-denominator pure-Z linear comparison 2(T-2p)z + (Phi(r)-p)(2(u+k)-T) <= 0 attains (T-p, floor((p+Phi(T-p))/2)) for every alphabet K subset [h, T-h] (odd or even T)."
+    },
+    {
+      "id": "SI-04b",
+      "statement": "ShannonInvestigations.AlphabetRounding.AlphaRegionProp",
+      "theorem": "ShannonInvestigations.AlphabetRounding.alpha_region_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlphabetRoundingStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlphabetRounding.lean",
+      "summary": "Complete simultaneous feasible region for every finite-order alphabet K containing {h, T-h} and generating Z/TZ, via odd-T parity flip and even-T initial-increment swap."
     }
   ]
 }

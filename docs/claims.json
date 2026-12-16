@@ -64,6 +64,24 @@
     },
     {
       "id": "SI-04",
+      "status": "L",
+      "title": "Exact Simultaneous Bounds for Arbitrary Finite-Order Sparse Alphabets",
+      "post": "posts/04-sparse-alphabet-rounding.html",
+      "statement_file": "lean/ShannonInvestigations/Statements/AlphabetRoundingStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/AlphabetRounding.lean",
+      "theorems": [
+        "ShannonInvestigations.AlphabetRounding.alpha_linear_optimal_verified",
+        "ShannonInvestigations.AlphabetRounding.alpha_region_verified"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "summary": "Pure-Z characterization for every finite-order sparse alphabet K subset [h, T-h] containing {h, T-h} and generating Z/TZ (odd or even T), via odd-T parity flip and even-T initial-increment swap."
+    },
+    {
+      "id": "SI-05",
       "status": "O",
       "title": "Exact Walsh-Krawtchouk Core & Degree-2 Hypercontractivity for Discrete Subsequence Counts",
       "post": null,
