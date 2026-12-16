@@ -26,6 +26,26 @@
     },
     {
       "id": "SI-02",
+      "status": "L",
+      "title": "Exact Parametric Ceiling B(b), Phase Jump at b = 0, and Breakdown at b = 1",
+      "post": "posts/02-parametric-sigma-delta.html",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaParametricStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaParametric.lean",
+      "theorems": [
+        "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_parametric_bounds_verified",
+        "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_parametric_sharp_verified",
+        "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_phase_jump_verified",
+        "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_unit_unbounded_verified"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "summary": "Generalizes SI-01 to every budget b in [0, 1]: exact ceiling B(b) = sum_{j=0}^{ceil(2/(1-b))-1} (2 - j(1-b)) on (0, 1) with universal witness, exact 1 -> 3+ jump discontinuity at b = 0, and unbounded escape at b = 1."
+    },
+    {
+      "id": "SI-03",
       "status": "O",
       "title": "Exact Walsh-Krawtchouk Core & Degree-2 Hypercontractivity for Discrete Subsequence Counts",
       "post": null,
@@ -33,10 +53,10 @@
       "proof_file": null,
       "theorems": [],
       "axioms": [],
-      "summary": "Planned Lean 4 formalization of signed Walsh coefficients, Krawtchouk recurrences, and hypercontractive moment bounds."
+      "summary": "Planned Lean 4 formalization of signed Walsh expansions, Krawtchouk recurrences, and hypercontractive moment bounds."
     },
     {
-      "id": "SI-03",
+      "id": "SI-04",
       "status": "O",
       "title": "Finite-Alphabet Guard-Cut Subadditivity & Rank-Coincidence Moments on High-Deletion Channels",
       "post": null,

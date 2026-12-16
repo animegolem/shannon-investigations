@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>02. Exact Parametric Ceiling B(b) Across All Input Budgets — shannon-investigations</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    nav {
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    pre {
+      background: #17212b;
+      color: #f0f4f8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code { font-family: var(--mono); font-size: 0.92em; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: right;
+    }
+    th { background: #f3f2ee; color: var(--ink); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">← shannon-investigations</a></nav>
+    <span class="badge">[L] Lean-Verified · SI-02</span>
+    <h1>Exact Parametric Ceiling B(b) &amp; Phase Jump for Second-Order Sigma-Delta Quantization</h1>
+    <p class="lede">
+      Generalizing Note 01 from b = 1/2 to every real input amplitude b ∈ [0, 1] completely
+      characterizes the worst-case state excursion of the second-order sigma-delta quantizer:
+      a sharp closed-form ceiling B(b) on (0, 1), a discontinuous jump from 1 to right-limit 3
+      at b = 0, and linear escape to infinity at b = 1. All four statements are mechanically
+      verified in Lean 4.34.1.
+    </p>
+
+    <h2>1. Three Regimes on b ∈ [0, 1]</h2>
+    <div class="box">
+      Let <code>h = 1 − b</code> and <code>D(b) = ⌈2 / h⌉</code> for <code>0 &lt; b &lt; 1</code>.
+      Define the exact second-sum ceiling
+      <br /><br />
+      <code>B(b) = ∑_{j=0}^{D(b)−1} (2 − j·h)</code>.
+      <br /><br />
+      <ul>
+        <li><strong>Zero budget (b = 0):</strong> Pure period-4 cycle with exact <code>max |z_k| = 1</code>.</li>
+        <li><strong>Interior budget (0 &lt; b &lt; 1):</strong> Exact worst <code>|u_k| = 2</code> and exact worst <code>|z_k| = B(b)</code>, with <code>B(b) &gt; 3</code> for every <code>b &gt; 0</code> and right limit <code>lim_{b↓0} B(b) = 3</code>.</li>
+        <li><strong>Unit budget (b = 1):</strong> Unbounded — a bounded input stays at <code>u_k = −2</code> indefinitely, driving <code>z_{8+m} = −2(m+1) → −∞</code>.</li>
+      </ul>
+    </div>
+
+    <h2>2. Parametric Lyapunov Proof &amp; Universal Witness</h2>
+    <p>
+      The Lyapunov potential <code>P_{h,D}(v) = ∑_{j=1}^{D−1} max(v − jh, 0)</code> satisfies
+      <code>v + P(v) ≤ 2 + P(2) = B(b)</code> for all <code>v ≤ 2</code> and
+      <code>v' + P(v') ≤ P(v)</code> whenever <code>v' ≤ v − h</code> and <code>v ≤ 2</code>
+      (by a single index shift plus the vanishing last term <code>v' − (D−1)h ≤ 2 − Dh ≤ 0</code>).
+    </p>
+    <p>
+      Exact sharpness across <em>every</em> <code>0 &lt; b ≤ 1</code> is achieved by one
+      universal 8-step setup prefix with <code>d = b / 5</code>:
+      <code>(4d, −5d, 0, 0, d, −d, d, 0)</code>, which reaches <code>(u_8, z_8) = (−2, −2)</code>
+      uniformly for all <code>0 &lt; b ≤ 1</code>, followed by constant input <code>b</code>.
+      (Generalization and universal 8-step setup suggested by Astra.)
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>b</th><th>h = 1 − b</th><th>D(b) = ⌈2/h⌉</th><th>Exact B(b)</th><th>Steps to −B(b)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>1</td><td>—</td><td>1 (period 4)</td><td>1</td></tr>
+        <tr><td>b ↓ 0⁺</td><td>→ 1⁻</td><td>3</td><td>3 + 3b → 3⁺</td><td>10</td></tr>
+        <tr><td>1/8</td><td>7/8</td><td>3</td><td>27/8 = 3.375</td><td>10</td></tr>
+        <tr><td>1/2</td><td>1/2</td><td>4</td><td>5</td><td>11 (7 with Note 01 prefix)</td></tr>
+        <tr><td>3/4</td><td>1/4</td><td>8</td><td>9</td><td>15</td></tr>
+        <tr><td>99/100</td><td>1/100</td><td>200</td><td>201</td><td>207</td></tr>
+        <tr><td>1</td><td>0</td><td>∞</td><td>∞</td><td>unbounded</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Machine-Checked Verification</h2>
+    <pre>Statement: lean/ShannonInvestigations/Statements/SigmaDeltaParametricStatement.lean
+Proof:     lean/ShannonInvestigations/SigmaDeltaParametric.lean
+Command:   python3 -E -S -B scripts/verify_lean.py
+Axioms:    [Classical.choice, Quot.sound, propext]
+Result:    0 errors, 0 warnings (-DwarningAsError=true), 0 sorry</pre>
+  </main>
+</body>
+</html>

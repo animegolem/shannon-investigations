@@ -1,2 +1,4 @@
 import ShannonInvestigations.Statements.SigmaDeltaSharpStatement
 import ShannonInvestigations.SigmaDeltaSharp
+import ShannonInvestigations.Statements.SigmaDeltaParametricStatement
+import ShannonInvestigations.SigmaDeltaParametric

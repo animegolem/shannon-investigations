@@ -17,6 +17,10 @@ Every published theorem in this repository carries an explicit status tag and mu
 | `SI-01a` | `[L]` | `QuantizeBinaryProp` (`Statements/SigmaDeltaSharpStatement.lean`) | `SigmaDeltaSharp.lean` | Every second-order sigma-delta quantizer output lies in `{-1, 1}`. |
 | `SI-01b` | `[L]` | `SigmaDeltaBoundsProp` (`Statements/SigmaDeltaSharpStatement.lean`) | `SigmaDeltaSharp.lean` | For any real sequence with `|f_k| <= 1/2`, the cumulative error states obey `|u_k| <= 2` and the sharp bound `|z_k| <= 5` for all `k >= 0`. |
 | `SI-01c` | `[L]` | `SigmaDeltaSharpFiveProp` (`Statements/SigmaDeltaSharpStatement.lean`) | `SigmaDeltaSharp.lean` | Exact sharpness: a bounded 7-step input sequence attains `u_7 = -1/2` and `z_7 = -5`. |
+| `SI-02a` | `[L]` | `SigmaDeltaParametricBoundsProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | For every `0 < b < 1` and `|f_k| <= b`, `|u_k| <= 2` and `|z_k| <= B(b) = sum_{j=0}^{ceil(2/(1-b))-1} (2 - j(1-b))`. |
+| `SI-02b` | `[L]` | `SigmaDeltaParametricSharpProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | Universal bounded witness attaining `|u_8| = 2` and `z_{7 + ceil(2/(1-b))} = -B(b)` for every `0 < b < 1`. |
+| `SI-02c` | `[L]` | `SigmaDeltaPhaseJumpProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | Exact phase jump at `b = 0`: zero input has exact `max |z_k| = 1` (period 4), while `B(b) > 3` for all `0 < b < 1`. |
+| `SI-02d` | `[L]` | `SigmaDeltaUnitUnboundedProp` (`Statements/SigmaDeltaParametricStatement.lean`) | `SigmaDeltaParametric.lean` | Breakdown at `b = 1`: bounded inputs `|f_k| <= 1` drive `|z_k| -> infinity`. |
 
 ## Reproducing All Checks
 

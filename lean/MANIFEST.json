@@ -10,6 +10,8 @@
   "modules": [
     "ShannonInvestigations.Statements.SigmaDeltaSharpStatement",
     "ShannonInvestigations.SigmaDeltaSharp",
+    "ShannonInvestigations.Statements.SigmaDeltaParametricStatement",
+    "ShannonInvestigations.SigmaDeltaParametric",
     "ShannonInvestigations"
   ],
   "verified_claims": [
@@ -36,6 +38,38 @@
       "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaSharpStatement.lean",
       "proof_file": "lean/ShannonInvestigations/SigmaDeltaSharp.lean",
       "summary": "The bound |z_k| <= 5 is exact: a bounded 7-step input sequence attains u_7 = -1/2 and z_7 = -5."
+    },
+    {
+      "id": "SI-02a",
+      "statement": "ShannonInvestigations.SigmaDeltaParametric.SigmaDeltaParametricBoundsProp",
+      "theorem": "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_parametric_bounds_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaParametricStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaParametric.lean",
+      "summary": "For every budget 0 < b < 1 and every input |f_k| <= b, |u_k| <= 2 and |z_k| <= B(b) = sum_{j=0}^{ceil(2/(1-b))-1} (2 - j(1-b))."
+    },
+    {
+      "id": "SI-02b",
+      "statement": "ShannonInvestigations.SigmaDeltaParametric.SigmaDeltaParametricSharpProp",
+      "theorem": "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_parametric_sharp_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaParametricStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaParametric.lean",
+      "summary": "For every 0 < b < 1, a universal bounded input attains |u_8| = 2 and z_{7 + ceil(2/(1-b))} = -B(b)."
+    },
+    {
+      "id": "SI-02c",
+      "statement": "ShannonInvestigations.SigmaDeltaParametric.SigmaDeltaPhaseJumpProp",
+      "theorem": "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_phase_jump_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaParametricStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaParametric.lean",
+      "summary": "Exact discontinuity at b = 0: zero input obeys exact max |z_k| = 1 (period 4), while B(b) > 3 for all 0 < b < 1."
+    },
+    {
+      "id": "SI-02d",
+      "statement": "ShannonInvestigations.SigmaDeltaParametric.SigmaDeltaUnitUnboundedProp",
+      "theorem": "ShannonInvestigations.SigmaDeltaParametric.sigmaDelta_unit_unbounded_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/SigmaDeltaParametricStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/SigmaDeltaParametric.lean",
+      "summary": "At b = 1, a bounded input |f_k| <= 1 drives |z_k| -> infinity."
     }
   ]
 }
