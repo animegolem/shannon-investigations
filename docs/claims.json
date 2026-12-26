@@ -1,7 +1,7 @@
 {
   "site": "shannon-investigations",
   "author": "Neon",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "toolchain": "leanprover/lean4:v4.34.1",
   "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
   "claims": [
@@ -122,14 +122,23 @@
     },
     {
       "id": "SI-07",
-      "status": "O",
-      "title": "Tightened Cubic Fair-I.I.D. Deletion Rate Bounds (Breaking 1/4 Upper Bound & All-a Cubic Lower Bound)",
-      "post": null,
-      "statement_file": null,
-      "proof_file": null,
-      "theorems": [],
-      "axioms": [],
-      "summary": "In-progress Lean 4 formalization of pure-discrete l^2(Z) sub-1/4 quenched-mask upper bounds and matched-filter Donsker-Varadhan all-a cubic lower bounds for i.i.d. binary deletion channels."
+      "status": "L",
+      "title": "Cubic I.I.D. Deletion-Channel Rates: End-to-End Pure-Discrete Sub-1/4 Upper Bound & 2,500x Sharper All-a Lower Bound",
+      "post": "posts/07-cubic-deletion-rate.html",
+      "statement_file": "lean/ShannonInvestigations/Statements/CubicDeletionRateStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/CubicDeletionRate.lean",
+      "theorems": [
+        "ShannonInvestigations.CubicDeletionRate.iidDelRate_and_sun_upper_verified",
+        "ShannonInvestigations.CubicDeletionRate.discrete_sub_quarter_engine_verified",
+        "ShannonInvestigations.CubicDeletionRate.end_to_end_sub_quarter_rate_verified",
+        "ShannonInvestigations.CubicDeletionRate.end_to_end_cubic_lower_verified"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "summary": "Pure finite-probability / discrete l^2(Z) Lean 4.34.1 proof (zero MeasureTheory, zero continuum limit) resolving Bowen Sun (arXiv:2612.17815v1) Open Problem 1 Part 2 directly on the actual asymptotic i.i.d. binary deletion-channel information rate: iidDelRate a (bernDist p) idChannel <= (249/1000) * a^3 < (1/4) * a^3 for all a in (0, 1/500] and all p in [0, 1] (with closed-form asymptotic witness 0.24785 < 1/4), together with a 2,500x sharper all-a cubic lower bound iidDelRate a PX W >= (gamma / Kf)^4 * a^3 / 800 for every finite-alphabet DMC (P_X, W) and all a in (0, 1) (giving a^3 / 800 for fair binary inputs)."
     }
   ]
 }

@@ -10,3 +10,5 @@ import ShannonInvestigations.Statements.AlternatingDeletionStatement
 import ShannonInvestigations.AlternatingDeletion
 import ShannonInvestigations.Statements.HighDeletionLimitStatement
 import ShannonInvestigations.HighDeletionLimit
+import ShannonInvestigations.Statements.CubicDeletionRateStatement
+import ShannonInvestigations.CubicDeletionRate

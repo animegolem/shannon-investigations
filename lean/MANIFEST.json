@@ -24,6 +24,15 @@
     "ShannonInvestigations.HighDeletion.DuplicationAnalytic",
     "ShannonInvestigations.HighDeletion.DuplicationLoss",
     "ShannonInvestigations.HighDeletionLimit",
+    "ShannonInvestigations.Statements.CubicDeletionRateStatement",
+    "ShannonInvestigations.CubicDeletion.ChannelRate",
+    "ShannonInvestigations.CubicDeletion.Chi2Collision",
+    "ShannonInvestigations.CubicDeletion.Eigenfunction",
+    "ShannonInvestigations.CubicDeletion.CollisionRemainder",
+    "ShannonInvestigations.CubicDeletion.SubQuarterEngine",
+    "ShannonInvestigations.CubicDeletion.MatchedFilterDV",
+    "ShannonInvestigations.CubicDeletion.LowerBoundEngine",
+    "ShannonInvestigations.CubicDeletionRate",
     "ShannonInvestigations"
   ],
   "verified_claims": [
@@ -178,6 +187,38 @@
       "statement_file": "lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean",
       "proof_file": "lean/ShannonInvestigations/HighDeletionLimit.lean",
       "summary": "Sharpened high-deletion quadratic remainder theorem (Zhang-Yang Theorem 11 with B = log_2(4e^2)): 0 <= C(p) - kappa p <= (kappa + B)(-ln(1-p) - p) <= (1 + B) p^2 / (2(1-p)), finite-p lower bound on kappa, and C(p) - kappa p <= 6 p^2 on (0, 1/2]."
+    },
+    {
+      "id": "SI-07a",
+      "statement": "ShannonInvestigations.CubicDeletionRate.IidDelRateAndSunUpperProp",
+      "theorem": "ShannonInvestigations.CubicDeletionRate.iidDelRate_and_sun_upper_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/CubicDeletionRateStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/CubicDeletionRate.lean",
+      "summary": "Subadditivity and Fekete convergence of the i.i.d. deletion-channel mutual-information rate iidDelRate (in nats), exact finite-horizon chi^2 collision identity, quenched-mask Jensen inequality, repaired Theorem C unique eigenroot r1 in (1-a, 1) and discrete eigenfunction, variational recovery R_JP < R_coll, and end-to-end Sun Theorem 2(b) upper bound iidDelRate a PX W <= -a log(1 - zeta_c) < I_{chi^2}^2 a^3 / (4(1-a))."
+    },
+    {
+      "id": "SI-07b",
+      "statement": "ShannonInvestigations.CubicDeletionRate.DiscreteSubQuarterEngineProp",
+      "theorem": "ShannonInvestigations.CubicDeletionRate.discrete_sub_quarter_engine_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/CubicDeletionRateStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/CubicDeletionRate.lean",
+      "summary": "Pure-discrete l^2(Z) sub-1/4 analytic engine (zero continuum limit): quartic log cosh bound, exact exponential-tilt factorization, Theorem D exact collision-remainder identity and universal pointwise rank-1 bound, 1-line NegBin spike bound, rank-2 block-mixture l^2 operator norm bound, delta_0 telescoping bound, uniform small-a bound <= (249/1000) a^3, and asymptotic closed-form witness 0.24785 < 249/1000 < 1/4."
+    },
+    {
+      "id": "SI-07c",
+      "statement": "ShannonInvestigations.CubicDeletionRate.EndToEndSubQuarterRateProp",
+      "theorem": "ShannonInvestigations.CubicDeletionRate.end_to_end_sub_quarter_rate_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/CubicDeletionRateStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/CubicDeletionRate.lean",
+      "summary": "End-to-end strictly sub-1/4 upper bound directly on the actual i.i.d. binary deletion channel (solving Bowen Sun arXiv:2612.17815 Open Problem 1, Part 2): for all a in (0, 1/500] and all p in [0, 1], iidDelRate a (bernDist p) idChannel <= (249/1000) a^3 < (1/4) a^3."
+    },
+    {
+      "id": "SI-07d",
+      "statement": "ShannonInvestigations.CubicDeletionRate.EndToEndCubicLowerProp",
+      "theorem": "ShannonInvestigations.CubicDeletionRate.end_to_end_cubic_lower_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/CubicDeletionRateStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/CubicDeletionRate.lean",
+      "summary": "Matched-Filter Donsker-Varadhan engine, dithered-grid variance and Chebyshev-Cauchy-Schwarz collision bounds, discrete theta_3 Gibbs entropy bound, and end-to-end all-a cubic lower bound iidDelRate a PX W >= (gamma / Kf)^4 a^3 / 800 (in particular iidDelRate a (bernDist (1/2)) idChannel >= a^3 / 800 for all a in (0, 1), a 2,500x sharpening of Sun's a^3 / (2 * 10^6) bound)."
     }
   ]
 }

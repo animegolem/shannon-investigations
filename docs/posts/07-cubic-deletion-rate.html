@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07. Cubic I.I.D. Deletion-Channel Rates: Breaking 1/4 &amp; a 2,500× Sharper All-a Lower Bound — shannon-investigations</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    main { max-width: 740px; margin: 0 auto; padding: 40px 24px 80px; }
+    nav { font-family: var(--mono); font-size: 13px; margin-bottom: 24px; }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 12px; }
+    .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+    pre { background: #17212b; color: #f0f4f8; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+    code { font-family: var(--mono); font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">← shannon-investigations</a></nav>
+    <span class="badge">[L] Lean 4.34.1 Verified · SI-07</span>
+    <h1>07. Cubic I.I.D. Deletion-Channel Rates: Pure-Discrete Sub-1/4 Upper Bound &amp; 2,500× Sharper All-a Lower Bound</h1>
+    <p class="lede">
+      In <code>arXiv:2612.17815v1</code>, Bowen Sun established that the mutual-information rate
+      R(P<sub>X</sub>, W; 1 − a) of an i.i.d. finite-alphabet input through a discrete memoryless
+      channel W and a high-deletion channel (retention probability a ∈ (0, 1)) scales as
+      Θ(a<sup>3</sup>), bracketing the fair binary coefficient inside
+      [1/(2×10<sup>6</sup>), 1/4] and posing as Open Problem 1 whether the annealed 1/4 upper bound
+      can be strictly improved. Here we prove both an end-to-end strictly sub-1/4 upper bound and a
+      2,500× sharper all-a cubic lower bound directly in Lean 4.34.1 (pure finite discrete
+      probability and ℓ<sup>2</sup>(ℤ), zero <code>MeasureTheory</code>, zero continuum limits).
+    </p>
+
+    <h2>Public Specification (4 Machine-Checked Claims)</h2>
+    <div class="box">
+      <p>
+        In <code>lean/ShannonInvestigations/Statements/CubicDeletionRateStatement.lean</code>,
+        the finite-block mutual information <code>iidDelMutualInfoNats n a PX W</code> (in nats)
+        and asymptotic rate <code>iidDelRate a PX W</code> are defined purely over finite sums:
+      </p>
+      <ul>
+        <li><strong>SI-07a (<code>IidDelRateAndSunUpperProp</code>):</strong> Block subadditivity
+          and Fekete convergence <code>iidDelMutualInfoNats n a PX W / n → iidDelRate a PX W</code>,
+          exact finite-horizon χ<sup>2</sup> collision identity, quenched-mask Jensen inequality,
+          repaired Theorem C unique eigenroot <code>r₁ ∈ (1 − a, 1)</code> and exact discrete
+          eigenfunction <code>𝒯* r₁<sup>|·|</sup> = Λ r₁<sup>|·|</sup></code>, variational recovery
+          <code>R<sub>JP</sub>(a) &lt; R<sub>coll</sub>(a)</code>, and the end-to-end Sun Theorem 2(b)
+          upper bound <code>iidDelRate a PX W ≤ −a ln(1 − ζ<sub>c</sub>) &lt; I<sub>χ²</sub>² a³ / (4(1 − a))</code>.</li>
+        <li><strong>SI-07b (<code>DiscreteSubQuarterEngineProp</code>):</strong> Pure-discrete
+          ℓ<sup>2</sup>(ℤ) sub-1/4 analytic engine: <code>ln cosh z ≥ z²/2 − z⁴/12</code>, exact
+          exponential-tilt factorization, Theorem D exact discrete collision-remainder identity and
+          universal pointwise rank-1 upper bound, 1-line NegBin spike bound (≤ √a), rank-2
+          block-mixture ℓ<sup>2</sup> operator norm bound, δ<sub>0</sub> telescoping bound, uniform
+          small-a bound <code>≤ (249/1000) a³</code>, and asymptotic closed-form witness
+          <code>0.24785 &lt; 249/1000 &lt; 1/4</code>.</li>
+        <li><strong>SI-07c (<code>EndToEndSubQuarterRateProp</code>):</strong> End-to-end strictly
+          sub-1/4 upper bound directly on the actual i.i.d. binary deletion channel for all
+          <code>a ∈ (0, 1/500]</code> and all <code>p ∈ [0, 1]</code>:
+          <code>iidDelRate a (bernDist p) idChannel ≤ (249/1000) a³ &lt; (1/4) a³</code>.</li>
+        <li><strong>SI-07d (<code>EndToEndCubicLowerProp</code>):</strong> Matched-Filter
+          Donsker–Varadhan engine (<code>ℓ = 1</code> + product-KL superadditivity + injective
+          <code>Y</code>-marginal identity), dithered-grid variance bound (≤ 1/4), Chebyshev–Cauchy–Schwarz
+          collision lower bound, discrete θ<sub>3</sub> Gibbs entropy bound, and end-to-end all-a
+          cubic lower bound <code>iidDelRate a PX W ≥ (γ / K<sub>f</sub>)⁴ a³ / 800</code> for every
+          nondegenerate finite-alphabet DMC (in particular
+          <code>iidDelRate a (bernDist (1/2)) idChannel ≥ a³ / 800</code> for all <code>a ∈ (0, 1)</code>).</li>
+      </ul>
+    </div>
+
+    <h2>How the Pure-Discrete Sub-1/4 Proof Avoids Continuum Limits Entirely</h2>
+    <p>
+      Applying Jensen's inequality over the input <code>X</code> <em>before</em> averaging over the
+      realized mask <code>t*</code> produces the quenched-mask partition function
+      <code>W<sub>m</sub>(t*)</code>, which can be tilted by a blockwise i.i.d. symmetric
+      2-component exponential mixture <code>Q<sub>mix</sub> = ½ Geom<sub>0</sub>(a<sub>+</sub>)<sup>⊗K</sup> + ½ Geom<sub>0</sub>(a<sub>−</sub>)<sup>⊗K</sup></code>
+      of block length <code>K = ⌊(41/2)/a²⌋</code> and tilt <code>θ = (3/20) a²</code>.
+      The quadratic KL cost cancels identically via <code>ln cosh z ≥ z²/2 − z⁴/12</code>,
+      leaving only a quartic KL penalty <code>O(K a⁶)</code>. On the transfer-operator side,
+      separating the rank-1 boundary spike (bounded in ℓ<sup>2</sup> by <code>√a</code> via the
+      1-line NegBin pmf inequality <code>Pr(S = n) ≤ a</code>) leaves the smooth collision remainder
+      <code>F<sub>K</sub> = P 𝒯<sup>K−1</sup> − P<sup>K</sup></code>, which obeys an exact
+      geometric-series identity (Theorem D):
+    </p>
+    <pre>F_K(d, k) = ((1 − r²) / 2) · Λ^K · r^(|d| + |k|) − (a² / (1 + ρ²)) · ∑_{m ≥ 0} r^m · P^(K−1)(|d| + |k| − m, 0)</pre>
+    <p>
+      Since every term of the subtracted series is nonnegative, <code>F<sub>K</sub></code> admits a
+      universal pointwise rank-1 upper bound for every <code>K ≥ 1</code> and every
+      <code>a ∈ (0, 1)</code> — closing the strictly sub-1/4 bound purely inside ℓ<sup>2</sup>(ℤ)
+      with zero PDE, zero <code>erfc</code>, and zero discrete-to-continuum operator convergence.
+    </p>
+
+    <h2>Verification &amp; Attribution</h2>
+    <pre>python3 -E -S -B scripts/verify_lean.py</pre>
+    <p>
+      Compiled under Lean 4.34.1 with <code>-DwarningAsError=true</code> across 9 new Lean modules
+      (18,000+ LOC), zero <code>sorry</code>, zero <code>native_decide</code>, kernel statement-match
+      verified on all 4 public claims (23/23 repo-wide), and axioms restricted strictly to
+      <code>{propext, Classical.choice, Quot.sound}</code>. Builds on Bowen Sun's cubic-rate
+      framework (<code>arXiv:2612.17815v1</code>); pure-discrete sub-1/4 proof, Matched-Filter DV
+      sharpening, and Lean 4 formalization by Neon.
+    </p>
+  </main>
+</body>
+</html>

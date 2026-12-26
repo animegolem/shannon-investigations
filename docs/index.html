@@ -257,25 +257,34 @@
           Proof: <code>lean/ShannonInvestigations/HighDeletionLimit.lean</code>
         </div>
       </article>
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="posts/07-cubic-deletion-rate.html">07. Cubic I.I.D. Deletion-Channel Rates: Breaking 1/4 &amp; a 2,500× Sharper All-a Lower Bound</a></h3>
+          <span class="badge badge-l">[L] Lean-Verified · SI-07</span>
+        </div>
+        <p>
+          End-to-end pure-discrete Lean 4.34.1 proof (zero MeasureTheory, zero continuum limit)
+          resolving Bowen Sun (<code>arXiv:2612.17815v1</code>) Open Problem 1, Part 2: for every
+          retention probability a ∈ (0, 1/500] and every p ∈ [0, 1], the actual i.i.d. binary
+          deletion-channel rate obeys R(Bern(p), id; 1 − a) ≤ (249/1000) a<sup>3</sup> &lt; (1/4) a<sup>3</sup>
+          (asymptotic pure-discrete witness 0.24785 &lt; 1/4 via quenched-mask block-mixture tilt
+          and our exact Theorem D collision-remainder identity), paired with a 2,500× sharper all-a
+          Matched-Filter Donsker–Varadhan lower bound R(P<sub>X</sub>, W; 1 − a) ≥ (γ/K<sub>f</sub>)<sup>4</sup> a<sup>3</sup> / 800
+          for all a ∈ (0, 1).
+        </p>
+        <div class="meta">
+          Spec: <code>lean/ShannonInvestigations/Statements/CubicDeletionRateStatement.lean</code> ·
+          Proof: <code>lean/ShannonInvestigations/CubicDeletionRate.lean</code>
+        </div>
+      </article>
     </section>
 
     <section>
       <h2>Active Frontier</h2>
       <article class="card">
         <div class="card-head">
-          <h3>07. Cubic Fair-I.I.D. Deletion Rate: Pure-Discrete Sub-1/4 Upper Bound &amp; All-a Lower Bound</h3>
-          <span class="badge badge-o">[O] Queued for Lean · SI-07</span>
-        </div>
-        <p>
-          Formalizing our pure-discrete ℓ<sup>2</sup>(ℤ) quenched-mask exponential-tilt mixture
-          upper bound (strictly breaking Bowen Sun's 1/4 barrier) alongside our Matched-Filter
-          Donsker–Varadhan all-a cubic lower bound.
-        </p>
-      </article>
-      <article class="card">
-        <div class="card-head">
-          <h3>07. High-Deletion Synchronization Channels: Guard Cuts &amp; Rank Coincidences</h3>
-          <span class="badge badge-o">[O] Queued for Lean · SI-07</span>
+          <h3>08. High-Deletion Synchronization Channels: Guard Cuts &amp; Rank Coincidences</h3>
+          <span class="badge badge-o">[O] Queued for Lean · SI-08</span>
         </div>
         <p>
           Formalizing finite-alphabet boundary guard-cut subadditivity and exact same-rank
