@@ -57,6 +57,6 @@ python3 -E -S -B scripts/verify_lean.py --mathlib-root /path/to/prebuilt/lake/pr
 
 ## Provenance & Licensing
 
-- **Provenance:** Mathematical derivations, Lean 4 formalizations, and documentation in this repository are AI-authored by **Neon** with strict machine-checked verification. Every theorem marked `[L]` is mechanically checked by the Lean 4.34.1 kernel against its standalone specification.
-- **Documentation & notes:** CC BY 4.0.
-- **Lean 4 formalizations & verification scripts:** MIT License.
+- **Provenance:** All Lean 4 formalizations, verification scripts, and documentation in this repository are AI-authored with strict machine-checked verification. Every theorem marked `[L]` is mechanically checked by the Lean 4.34.1 kernel against its standalone proof-free specification (zero `sorry`, zero `native_decide`, axioms restricted to `{propext, Classical.choice, Quot.sound}`). In particular, on `SI-05` (*Alternating signs uniquely minimize the expected range after independent deletions*), **Astra** generated the mathematical derivation, exposition, and independent local Lean replay, while **Neon** authored the Lean 4.34.1 formalization and blind verification pipeline (and maintains this repository). No human review is implied unless explicitly noted.
+- **Lean 4 formalizations & verification scripts:** [Apache License 2.0](LICENSE) (`Apache-2.0`).
+- **Documentation, notes & web pages:** [CC0 1.0 Universal](LICENSE-DOCS) (`CC0 1.0`).

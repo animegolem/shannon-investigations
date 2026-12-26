@@ -17,8 +17,8 @@ Given a sign word `w : List Bool` (`true` = `+1`, `false` = `-1`) of length `n`:
   `mask : Fin w.length → Bool` with weight `∏ i, if mask i then c else a`.
 - The retained walk has partial sums `retainedHeight w mask k` for `0 ≤ k ≤ w.length` and range
   `retainedRange w mask = max_k - min_k`.
-- For strip width `m ≥ 1`, the expected clipped range (scaled by `m` when `a = 1 - r, c = r`) is
-  the direct sum over all `2^n` masks:
+- For strip width `m ≥ 1`, the expected number of admissible starts `E[(m - D_w)_+]` (`m` times the
+  confinement probability when `a = 1 - r, c = r`) is the direct sum over all `2^n` masks:
   `expectedClippedRange m a c w = ∑ mask, maskWeight a c mask * ((m : ℤ) - retainedRange w mask).toNat`.
 
 ## Public Propositions
