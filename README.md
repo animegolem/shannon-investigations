@@ -29,6 +29,10 @@ Every published theorem in this repository carries an explicit status tag and mu
 | `SI-05b` | `[L]` | `StrictFoldGainProp` (`Statements/AlternatingDeletionStatement.lean`) | `AlternatingDeletion.lean` | For every `m ≥ 2` and `a, c > 0`, folding any sign walk at any strict interior integer level `b` strictly increases `L_m(w)`. |
 | `SI-05c` | `[L]` | `AlternatingUniqueMaxProp` (`Statements/AlternatingDeletionStatement.lean`) | `AlternatingDeletion.lean` | For every `m ≥ 2`, `a, c > 0`, and `n ≥ 1`, alternating sign strings are the unique maximizers of `L_m(w)`. |
 | `SI-05d` | `[L]` | `ExpectedRangeUniqueMinProp` (`Statements/AlternatingDeletionStatement.lean`) | `AlternatingDeletion.lean` | For every retention probability `0 < r < 1` and length `n ≥ 1`, alternating sign strings are the unique minimizers of expected retained range `E[D_w]`. |
+| `SI-06a` | `[L]` | `BdcCapacityLimitProp` (`Statements/HighDeletionLimitStatement.lean`) | `HighDeletionLimit.lean` | Subadditivity of finite-block BDC capacity `M_n(p)`, Fekete convergence `M_n(p)/n → C(p)`, and `0 ≤ C(p) ≤ p` for all `p ∈ [0, 1]`. |
+| `SI-06b` | `[L]` | `RahmatiDumanMonoAndKappaProp` (`Statements/HighDeletionLimitStatement.lean`) | `HighDeletionLimit.lean` | Rahmati–Duman monotonicity `C(s)/s ≤ C(p)/p` (`0 < s ≤ p ≤ 1`) and existence of the high-deletion slope `κ = lim_{p → 0⁺} C(p)/p ∈ [0, 1]`. |
+| `SI-06c` | `[L]` | `DuplicationLossProp` (`Statements/HighDeletionLimitStatement.lean`) | `HighDeletionLimit.lean` | Sharpened finite-block duplication-loss bound (tightening Zhang–Yang `hexagon:2612.02064v1` Lemma 12 from `8e²` to `4e²` via paired even-threshold tails + Hermite–Hadamard): `I_n(2s - s², P) - I_{2n}(s, doubleDist P) ≤ n s² log₂(4e² + 2e²/(ns))`. |
+| `SI-06d` | `[L]` | `HighDeletionQuadraticProp` (`Statements/HighDeletionLimitStatement.lean`) | `HighDeletionLimit.lean` | Sharpened quadratic high-deletion remainder (`B = log₂(4e²) ≈ 4.885`): `0 ≤ C(p) - κp ≤ (κ + B)(-ln(1-p) - p) ≤ (1 + B)p²/(2(1-p))`, finite-`p` lower bound on `κ`, and `C(p) - κp ≤ 6p²` on `(0, 1/2]`. |
 
 ## Reproducing All Checks
 

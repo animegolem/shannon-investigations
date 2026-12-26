@@ -8,3 +8,5 @@ import ShannonInvestigations.Statements.AlphabetRoundingStatement
 import ShannonInvestigations.AlphabetRounding
 import ShannonInvestigations.Statements.AlternatingDeletionStatement
 import ShannonInvestigations.AlternatingDeletion
+import ShannonInvestigations.Statements.HighDeletionLimitStatement
+import ShannonInvestigations.HighDeletionLimit

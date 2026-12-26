@@ -18,6 +18,12 @@
     "ShannonInvestigations.AlphabetRounding",
     "ShannonInvestigations.Statements.AlternatingDeletionStatement",
     "ShannonInvestigations.AlternatingDeletion",
+    "ShannonInvestigations.Statements.HighDeletionLimitStatement",
+    "ShannonInvestigations.HighDeletion.FiniteInfo",
+    "ShannonInvestigations.HighDeletion.CapacityAndMono",
+    "ShannonInvestigations.HighDeletion.DuplicationAnalytic",
+    "ShannonInvestigations.HighDeletion.DuplicationLoss",
+    "ShannonInvestigations.HighDeletionLimit",
     "ShannonInvestigations"
   ],
   "verified_claims": [
@@ -140,6 +146,38 @@
       "statement_file": "lean/ShannonInvestigations/Statements/AlternatingDeletionStatement.lean",
       "proof_file": "lean/ShannonInvestigations/AlternatingDeletion.lean",
       "summary": "For every independent retention probability 0 < r < 1 and length n >= 1, alternating sign strings are the unique minimizers of the expected retained range E[D_w]."
+    },
+    {
+      "id": "SI-06a",
+      "statement": "ShannonInvestigations.HighDeletionLimit.BdcCapacityLimitProp",
+      "theorem": "ShannonInvestigations.HighDeletionLimit.bdc_capacity_limit_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/HighDeletionLimit.lean",
+      "summary": "Subadditivity of finite-block BDC mutual-information capacity blockCap (n1 + n2) p <= blockCap n1 p + blockCap n2 p, Fekete convergence blockCap n p / n -> bdcCapacity p, and bounds 0 <= bdcCapacity p <= p for all p in [0, 1]."
+    },
+    {
+      "id": "SI-06b",
+      "statement": "ShannonInvestigations.HighDeletionLimit.RahmatiDumanMonoAndKappaProp",
+      "theorem": "ShannonInvestigations.HighDeletionLimit.rahmati_duman_mono_and_kappa_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/HighDeletionLimit.lean",
+      "summary": "Rahmati-Duman monotonicity bdcCapacity s / s <= bdcCapacity p / p for 0 < s <= p <= 1 and existence of the high-deletion limit kappa = lim_{p -> 0+} bdcCapacity p / p = inf_{(0,1]} bdcCapacity p / p in [0, 1]."
+    },
+    {
+      "id": "SI-06c",
+      "statement": "ShannonInvestigations.HighDeletionLimit.DuplicationLossProp",
+      "theorem": "ShannonInvestigations.HighDeletionLimit.duplication_loss_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/HighDeletionLimit.lean",
+      "summary": "Sharpened finite-block duplication-loss bound (Zhang-Yang Lemma 12 tightened from 8e^2 to 4e^2): duplicating every input bit before Del_{1-s} loses at most n * s^2 * log_2(4e^2 + 2e^2 / (ns)) bits."
+    },
+    {
+      "id": "SI-06d",
+      "statement": "ShannonInvestigations.HighDeletionLimit.HighDeletionQuadraticProp",
+      "theorem": "ShannonInvestigations.HighDeletionLimit.high_deletion_quadratic_verified",
+      "statement_file": "lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/HighDeletionLimit.lean",
+      "summary": "Sharpened high-deletion quadratic remainder theorem (Zhang-Yang Theorem 11 with B = log_2(4e^2)): 0 <= C(p) - kappa p <= (kappa + B)(-ln(1-p) - p) <= (1 + B) p^2 / (2(1-p)), finite-p lower bound on kappa, and C(p) - kappa p <= 6 p^2 on (0, 1/2]."
     }
   ]
 }

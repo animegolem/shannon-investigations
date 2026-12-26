@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>06. High-Deletion Limit κ = lim C(p)/p and Sharpened Quadratic Remainder — shannon-investigations</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #17212b;
+      --muted: #5a6572;
+      --accent: #0f665e;
+      --accent-soft: #e8f3f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    main { max-width: 740px; margin: 0 auto; padding: 40px 24px 80px; }
+    nav { font-family: var(--mono); font-size: 13px; margin-bottom: 24px; }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 12px; }
+    .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+    pre { background: #17212b; color: #f0f4f8; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+    code { font-family: var(--mono); font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">← shannon-investigations</a></nav>
+    <span class="badge">[L] Lean 4.34.1 Verified · SI-06</span>
+    <h1>06. High-Deletion Limit κ = lim C(p)/p and Sharpened Quadratic Remainder C(p) = κp + O(p²)</h1>
+    <p class="lede">
+      For the binary deletion channel at survival probability p ∈ (0, 1), we formalize in Lean 4.34.1
+      (pure finite discrete probability, zero <code>MeasureTheory</code>) the Fekete limit
+      C(p) = lim M<sub>n</sub>(p)/n, Rahmati–Duman monotonicity C(s)/s ≤ C(p)/p, existence of the
+      high-deletion slope κ = lim<sub>p→0⁺</sub> C(p)/p ∈ [0, 1], and a sharpened quadratic remainder
+      theorem building on Zhang–Yang (<code>hexagon:2612.02064v1</code>, Lemma 12 &amp; Theorem 11).
+    </p>
+
+    <h2>Public Specification (Pure Finite Discrete Probability)</h2>
+    <div class="box">
+      <p>
+        In <code>lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean</code>, the
+        finite-block deletion channel <code>delKernel n p</code> and Shannon mutual information
+        <code>mutualInfo n p P</code> are defined directly over finite types via <code>Finset.sum</code>
+        and <code>Real.logb 2</code>:
+      </p>
+      <ul>
+        <li><strong>SI-06a (<code>BdcCapacityLimitProp</code>):</strong> For all <code>p ∈ [0, 1]</code>, <code>blockCap (n₁ + n₂) p ≤ blockCap n₁ p + blockCap n₂ p</code>, <code>blockCap n p / n → bdcCapacity p</code>, and <code>0 ≤ bdcCapacity p ≤ p</code>.</li>
+        <li><strong>SI-06b (<code>RahmatiDumanMonoAndKappaProp</code>):</strong> For <code>0 &lt; s ≤ p ≤ 1</code>, <code>bdcCapacity s / s ≤ bdcCapacity p / p</code>, and <code>highDeletionKappa = sInf { C(p)/p | p ∈ (0, 1] } ∈ [0, 1]</code> is the exact right-hand limit <code>lim<sub>p→0⁺</sub> C(p)/p</code>.</li>
+        <li><strong>SI-06c (<code>DuplicationLossProp</code>):</strong> For every <code>n ≥ 1</code>, <code>s ∈ (0, 1)</code>, and input law <code>P</code>, duplicating each bit before <code>Del<sub>1−s</sub></code> loses at most <code>n s² log₂(4e² + 2e²/(ns))</code> bits relative to <code>Del<sub>1−(2s−s²)</sub></code>.</li>
+        <li><strong>SI-06d (<code>HighDeletionQuadraticProp</code>):</strong> With <code>B = log₂(4e²) ≈ 4.885</code>, every <code>p ∈ (0, 1)</code> obeys
+          <code>0 ≤ C(p) − κp ≤ (κ + B)(−ln(1−p) − p) ≤ (1 + B) p² / (2(1−p))</code>,
+          the finite-<code>p</code> lower bound <code>(C(p) − B(−ln(1−p) − p)) / (−ln(1−p)) ≤ κ</code>,
+          and <code>C(p) − κp ≤ 6p²</code> on <code>(0, 1/2]</code>.</li>
+      </ul>
+    </div>
+
+    <h2>Sharpening B from log₂(8e²) to log₂(4e²) via Paired Even-Threshold Tails</h2>
+    <p>
+      In Zhang–Yang (<code>hexagon:2612.02064v1</code>, Lemma 12), the candidate count <code>M</code>
+      satisfies <code>Pr(M ≤ t) ≤ (4s + 2/n) t</code>, giving <code>B = log₂(8e²) ≈ 5.885</code> and
+      <code>7p²</code> on <code>(0, 1/2]</code>. A naive attempt to halve the odd-<code>t</code> tail
+      fails at <code>t = 1</code> (e.g., on alternating words <code>0101…</code>,
+      <code>Pr(M = 1) = 3s + O(s²) &gt; 2s</code>). Instead, using the <code>k</code>-th later
+      occurrence gives the exact even-threshold tail <code>Pr(M ≤ 2k) ≤ (4s + 2/n) k</code> for all
+      <code>k ≥ 1</code>. Pairing consecutive terms <code>(2k−1, 2k)</code> in the finite layer-cake
+      sum and applying Hermite–Hadamard to <code>F(t) = t ln t − t</code> on <code>[2k, 2k+2]</code>
+      yields <code>E[log₂ M] ≥ log₂(1 / (e(2s + 1/n)))</code> with zero measure theory, saving a full
+      bit (<code>B = log₂(4e²) ≈ 4.885</code>, tightening <code>7p² → 6p²</code>).
+    </p>
+
+    <h2>Verification &amp; Attribution</h2>
+    <pre>python3 -E -S -B scripts/verify_lean.py</pre>
+    <p>
+      Compiled under Lean 4.34.1 with <code>-DwarningAsError=true</code>, zero <code>sorry</code>,
+      kernel statement-match verified on all four claims, and axioms restricted to
+      <code>{propext, Classical.choice, Quot.sound}</code>. Mathematical framework from Yutong Zhang
+      and Yaoran Yang (<code>hexagon:2612.02064v1</code>); paired even-threshold sharpening and Lean 4
+      formalization by Neon.
+    </p>
+  </main>
+</body>
+</html>

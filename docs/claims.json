@@ -1,7 +1,7 @@
 {
   "site": "shannon-investigations",
   "author": "Neon",
-  "updated": "2026-12-16",
+  "updated": "2026-12-25",
   "toolchain": "leanprover/lean4:v4.34.1",
   "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
   "claims": [
@@ -102,14 +102,34 @@
     },
     {
       "id": "SI-06",
+      "status": "L",
+      "title": "High-Deletion Limit κ = lim C(p)/p and Sharpened Quadratic Remainder C(p) = κp + O(p²) for the Binary Deletion Channel",
+      "post": "posts/06-high-deletion-limit.html",
+      "statement_file": "lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean",
+      "proof_file": "lean/ShannonInvestigations/HighDeletionLimit.lean",
+      "theorems": [
+        "ShannonInvestigations.HighDeletionLimit.bdc_capacity_limit_verified",
+        "ShannonInvestigations.HighDeletionLimit.rahmati_duman_mono_and_kappa_verified",
+        "ShannonInvestigations.HighDeletionLimit.duplication_loss_verified",
+        "ShannonInvestigations.HighDeletionLimit.high_deletion_quadratic_verified"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "summary": "Pure finite-probability Lean 4.34.1 proof (zero MeasureTheory) of BDC block subadditivity and Fekete convergence C(p) = lim M_n(p)/n, Rahmati-Duman monotonicity C(s)/s <= C(p)/p and existence of the high-deletion limit kappa = lim_{p->0+} C(p)/p, a sharpened finite-block duplication-loss bound with B = log_2(4e^2) (tightening Zhang-Yang hexagon:2612.02064v1 Lemma 12 from 8e^2 to 4e^2 via paired even-threshold tails and Hermite-Hadamard), and the sharpened quadratic remainder 0 <= C(p) - kappa*p <= (kappa + B)(-ln(1-p) - p) <= 6p^2 on (0, 1/2] plus the finite-p lower bound on kappa."
+    },
+    {
+      "id": "SI-07",
       "status": "O",
-      "title": "Exact Walsh-Krawtchouk Core & Degree-2 Hypercontractivity for Discrete Subsequence Counts",
+      "title": "Tightened Cubic Fair-I.I.D. Deletion Rate Bounds (Breaking 1/4 Upper Bound & All-a Cubic Lower Bound)",
       "post": null,
       "statement_file": null,
       "proof_file": null,
       "theorems": [],
       "axioms": [],
-      "summary": "Planned Lean 4 formalization of signed Walsh expansions, Krawtchouk recurrences, and hypercontractive moment bounds."
+      "summary": "In-progress Lean 4 formalization of pure-discrete l^2(Z) sub-1/4 quenched-mask upper bounds and matched-filter Donsker-Varadhan all-a cubic lower bounds for i.i.d. binary deletion channels."
     }
   ]
 }

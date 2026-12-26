@@ -239,18 +239,37 @@
           Proof: <code>lean/ShannonInvestigations/AlternatingDeletion.lean</code>
         </div>
       </article>
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="posts/06-high-deletion-limit.html">06. High-Deletion Limit κ = lim C(p)/p and Sharpened Quadratic Remainder C(p) = κp + O(p²)</a></h3>
+          <span class="badge badge-l">[L] Lean-Verified · SI-06</span>
+        </div>
+        <p>
+          End-to-end pure finite-probability Lean 4.34.1 proof (zero MeasureTheory) of BDC block
+          subadditivity and Fekete convergence C(p) = lim M<sub>n</sub>(p)/n, Rahmati–Duman
+          monotonicity C(s)/s ≤ C(p)/p and existence of κ = lim<sub>p→0⁺</sub> C(p)/p, a sharpened
+          duplication-loss bound with B = log<sub>2</sub>(4e<sup>2</sup>) ≈ 4.885 (tightening Zhang–Yang
+          <code>hexagon:2612.02064v1</code> Lemma 12 by a full bit via paired even-threshold tails and
+          Hermite–Hadamard), and 0 ≤ C(p) − κp ≤ (κ + B)(−ln(1−p) − p) ≤ 6p<sup>2</sup> on (0, 1/2].
+        </p>
+        <div class="meta">
+          Spec: <code>lean/ShannonInvestigations/Statements/HighDeletionLimitStatement.lean</code> ·
+          Proof: <code>lean/ShannonInvestigations/HighDeletionLimit.lean</code>
+        </div>
+      </article>
     </section>
 
     <section>
       <h2>Active Frontier</h2>
       <article class="card">
         <div class="card-head">
-          <h3>06. Exact Walsh–Krawtchouk Core &amp; Degree-2 Hypercontractivity</h3>
-          <span class="badge badge-o">[O] Queued for Lean · SI-06</span>
+          <h3>07. Cubic Fair-I.I.D. Deletion Rate: Pure-Discrete Sub-1/4 Upper Bound &amp; All-a Lower Bound</h3>
+          <span class="badge badge-o">[O] Queued for Lean · SI-07</span>
         </div>
         <p>
-          Formalizing signed Walsh expansions, Krawtchouk three-term recurrences, and fourth-moment
-          hypercontractive inequalities for discrete subsequence statistics.
+          Formalizing our pure-discrete ℓ<sup>2</sup>(ℤ) quenched-mask exponential-tilt mixture
+          upper bound (strictly breaking Bowen Sun's 1/4 barrier) alongside our Matched-Filter
+          Donsker–Varadhan all-a cubic lower bound.
         </p>
       </article>
       <article class="card">
